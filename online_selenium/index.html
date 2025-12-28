@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>TodoApp</title>
+</head>
+
+<body class="text-center mt-3">
+
+    <h1 class="text-primary">TodoApp</h1>
+
+    <form id="form">
+        <div>
+            <label for="ukol" class="form-label">
+                Zadej úkol:
+                <input id="ukol" type="text" class="form-control" />
+            </label>
+        </div>
+        <input type="submit" id="submit" value="ULOŽIT" class="btn btn-success" />
+    </form>
+
+    <script>
+        const form = document.getElementById("form");
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const ukol = document.getElementById("ukol").value;
+            const ul = document.createElement("ul");
+            document.body.appendChild(ul);
+            const li = document.createElement("li");
+            li.textContent = ukol;
+            ul.appendChild(li);
+            document.getElementById("ukol").value = "";
+        });
+    </script>
+
+</body>
+
+</html>
